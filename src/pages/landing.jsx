@@ -19,7 +19,7 @@ import { Link } from "react-router-dom";
 const LandingPage = () => {
   return (
     <main className="flex flex-col items-center gap-10 sm:gap-16 py-8 sm:py-16 px-4 max-w-7xl mx-auto">
-      {/* HERO SECTION */}
+      
       <section className="text-center">
         <h1 className="flex flex-col items-center justify-center gradient-title font-extrabold text-3xl sm:text-5xl lg:text-7xl tracking-tight py-4">
           Find Your Dream Job
@@ -40,19 +40,20 @@ const LandingPage = () => {
 
       {/* BUTTONS */}
       <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center w-full sm:w-auto">
-        <Link to={"/jobs"} className="w-full sm:w-auto">
-          <Button variant="blue" size="xl" className="w-full sm:w-auto">
-            Find Jobs
-          </Button>
-        </Link>
-        <Link to={"/post-job"} className="w-full sm:w-auto">
-          <Button variant="destructive" size="xl" className="w-full sm:w-auto">
-            Post a Job
-          </Button>
-        </Link>
+        <Button asChild variant="blue" size="xl" className="w-full sm:w-auto">
+          <Link to="/jobs">Find Jobs</Link>
+        </Button>
+        <Button
+          asChild
+          variant="destructive"
+          size="xl"
+          className="w-full sm:w-auto"
+        >
+          <Link to="/post-job">Post a Job</Link>
+        </Button>
       </div>
 
-      {/* CAROUSEL */}
+      
       <Carousel
         plugins={[
           Autoplay({
@@ -77,14 +78,14 @@ const LandingPage = () => {
         </CarouselContent>
       </Carousel>
 
-      {/* BANNER */}
+      
       <img
         src="/banner.png"
         className="w-full max-w-5xl rounded-lg shadow-md"
         alt="Banner"
       />
 
-      {/* CARDS */}
+      
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
         <Card className="hover:shadow-lg transition">
           <CardHeader>
@@ -105,7 +106,7 @@ const LandingPage = () => {
         </Card>
       </section>
 
-      {/* FAQ */}
+      
       <Accordion type="multiple" className="w-full max-w-3xl">
         {faqs.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index + 1}`}>
