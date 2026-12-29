@@ -4,6 +4,7 @@ import useFetch from '@/hooks/usefetch';
 import { Applicationcard } from './applicationcard';
 import { useUser } from '@clerk/clerk-react';
 import { useEffect } from 'react';
+import { BarLoader } from "react-spinners";
 
 const CreatedApplications = () => {
      const { user } = useUser();
