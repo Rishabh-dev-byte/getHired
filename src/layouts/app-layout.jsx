@@ -1,22 +1,19 @@
 import Header from "@/components/header";
+import Footer from "@/components/footer";
 import { Outlet } from "react-router-dom";
-import Footer from "../components/footer";
 
 const AppLayout = () => {
   return (
     <div className="min-h-screen flex flex-col">
-      
-      {/* Background */}
-      <div className="grid-background flex justify-center items-center p-32"></div>
+      <div className="grid-background" aria-hidden="true" />
 
       <Header />
 
-      <main className="flex-grow">
+      <main className="flex-grow w-full">
         <Outlet />
       </main>
 
       <Footer />
-      
     </div>
   );
 };
