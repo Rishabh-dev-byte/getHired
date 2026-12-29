@@ -19,7 +19,6 @@ import { Link } from "react-router-dom";
 const LandingPage = () => {
   return (
     <main className="flex flex-col items-center gap-10 sm:gap-16 py-8 sm:py-16 px-4 max-w-7xl mx-auto">
-      
       <section className="text-center">
         <h1 className="flex flex-col items-center justify-center gradient-title font-extrabold text-3xl sm:text-5xl lg:text-7xl tracking-tight py-4">
           Find Your Dream Job
@@ -27,20 +26,25 @@ const LandingPage = () => {
             through
             <img
               src="/logo.svg"
-              className="h-10 sm:h-16 lg:h-24"
-              alt="Hirrd Logo"
+              className="h-10 sm:h-16 lg:h-24 invert dark:invert-0"
+              alt="getHired"
             />
           </span>
         </h1>
 
-        <p className="text-gray-300 mt-3 text-sm sm:text-lg max-w-xl mx-auto">
+        <p className="text-gray-600 dark:text-gray-300 mt-3 text-sm sm:text-lg max-w-xl mx-auto">
           Explore thousands of job listings or find the perfect candidate
         </p>
       </section>
 
       {/* BUTTONS */}
       <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center w-full sm:w-auto">
-        <Button asChild variant="blue" size="xl" className="w-full sm:w-auto">
+        <Button
+          asChild
+          variant="blue"
+          size="xl"
+          className="w-full sm:w-auto text-white"
+        >
           <Link to="/jobs">Find Jobs</Link>
         </Button>
         <Button
@@ -53,7 +57,6 @@ const LandingPage = () => {
         </Button>
       </div>
 
-      
       <Carousel
         plugins={[
           Autoplay({
@@ -78,14 +81,12 @@ const LandingPage = () => {
         </CarouselContent>
       </Carousel>
 
-      
       <img
         src="/banner.png"
         className="w-full max-w-5xl rounded-lg shadow-md"
         alt="Banner"
       />
 
-      
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
         <Card className="hover:shadow-lg transition">
           <CardHeader>
@@ -106,7 +107,6 @@ const LandingPage = () => {
         </Card>
       </section>
 
-      
       <Accordion type="multiple" className="w-full max-w-3xl">
         {faqs.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index + 1}`}>

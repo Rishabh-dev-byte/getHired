@@ -44,73 +44,68 @@ const JobCard = ({
     onJobAction();
   };
 
-  return (
-    <Card className="w-full max-w-md mx-auto rounded-xl shadow-sm hover:shadow-md transition">
+ return (
+  <Card className="w-full h-full flex flex-col rounded-xl shadow-sm hover:shadow-md transition">
+    <CardHeader className="flex flex-row justify-between items-start gap-3">
+      <CardTitle className="text-lg font-semibold leading-snug line-clamp-2 min-h-[3.1rem]">
+        {job?.title || "No title"}
+      </CardTitle>
 
-      {/* Header */}
-      <CardHeader className="flex flex-row justify-between items-start gap-2">
-        <CardTitle className="text-base sm:text-lg font-semibold">
-          {job?.title || "No title"}
-        </CardTitle>
+      {isMyJob && (
+        <button
+          type="button"
+          onClick={handleDeleteJob}
+          aria-label="Delete job"
+          className="shrink-0 mt-1 text-red-400 hover:scale-110 transition"
+        >
+          <Trash2Icon size={18} />
+        </button>
+      )}
+    </CardHeader>
 
-        {isMyJob && (
-          <Trash2Icon
-            size={18}
-            className="text-red-400 cursor-pointer hover:scale-110 transition"
-            onClick={handleDeleteJob}
-          />
-        )}
-      </CardHeader>
-
-      {/* Content */}
-      <CardContent className="space-y-3 text-sm">
-        
-        {/* Company Logo */}
-        {job?.company?.logo_url && (
+    <CardContent className="flex-1 flex flex-col gap-3 text-sm">
+      <div className="flex items-center justify-between gap-3 h-8">
+        {job?.company?.logo_url ? (
           <img
             src={job.company.logo_url}
-            className="h-8 object-contain"
-            alt="company logo"
+            className="h-6 max-w-[45%] object-contain object-left"
+            alt={job.company.name || "Company logo"}
           />
+        ) : (
+          <span />
         )}
 
-        {/* Location */}
-        <div className="flex items-center gap-2 text-gray-600 text-sm">
-          <MapPinIcon size={16} />
-          <span>{job.location}</span>
+        <div className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+          <MapPinIcon size={16} className="shrink-0" />
+          <span className="truncate">{job.location}</span>
         </div>
+      </div>
 
-        {/* Description */}
-        <p className="text-gray-700 dark:text-gray-300 line-clamp-3">
-          {job.description}
-        </p>
-      </CardContent>
+      <hr />
 
-      {/* Footer */}
-      <CardFooter className="flex flex-col sm:flex-row gap-3">
+      <p className="text-gray-700 dark:text-gray-300 line-clamp-3">
+        {job.description}
+      </p>
+    </CardContent>
 
-        <Link to={`/job/${job.id}`} className="w-full">
-          <Button variant="secondary" className="w-full">
-            More Details
-          </Button>
-        </Link>
+    <CardFooter className="flex gap-2">
+      <Button asChild variant="secondary" className="flex-1">
+        <Link to={`/job/${job.id}`}>More Details</Link>
+      </Button>
 
-        {!isMyJob && (
-          <Button
-            variant="outline"
-            className="w-full sm:w-12 flex items-center justify-center"
-            onClick={handleSaveJob}
-          >
-            {saved ? (
-              <Heart size={18} fill="red" stroke="red" />
-            ) : (
-              <Heart size={18} />
-            )}
-          </Button>
-        )}
-      </CardFooter>
-    </Card>
-  );
+      {!isMyJob && (
+        <Button
+          variant="outline"
+          className="w-11 shrink-0"
+          onClick={handleSaveJob}
+          aria-label={saved ? "Unsave job" : "Save job"}
+        >
+          <Heart size={18} className={saved ? "fill-red-500 stroke-red-500" : ""} />
+        </Button>
+      )}
+    </CardFooter>
+  </Card>
+);
 };
 
 export default JobCard;

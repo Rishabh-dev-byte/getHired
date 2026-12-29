@@ -35,70 +35,66 @@ export function Applicationcard({ application, isCandidate = false }) {
     fnstatus(status);
   };
 
-  return (
-    <Card className="w-full max-w-2xl mx-auto shadow-md hover:shadow-xl transition-all duration-300 rounded-2xl border border-gray-200 dark:border-gray-800">
-      {/* Header */}
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg font-semibold">
-          {isCandidate
-            ? `${application?.job?.title} at ${application?.job?.company?.name}`
-            : application?.name}
-        </CardTitle>
+ return (
+  <Card className="w-full rounded-2xl border shadow-sm hover:shadow-md transition-shadow">
+    <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
+      <CardTitle className="text-lg font-semibold leading-snug">
+        {isCandidate
+          ? `${application?.job?.title} at ${application?.job?.company?.name}`
+          : application?.name}
+      </CardTitle>
 
-        <Download
-          size={18}
-          className="cursor-pointer bg-gray-100 dark:bg-gray-800 p-2 rounded-full hover:scale-110 transition"
-          onClick={handleDownload}
-        />
-      </CardHeader>
+      <Button
+        type="button"
+        variant="secondary"
+        size="icon"
+        className="shrink-0 rounded-full"
+        onClick={handleDownload}
+        aria-label="Download resume"
+      >
+        <Download size={18} />
+      </Button>
+    </CardHeader>
 
-      {/* Content */}
-      <CardContent className="space-y-4 text-sm">
-        <div className="flex flex-col md:flex-row md:justify-between gap-4">
-          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-            <BriefcaseBusiness size={16} />
-            <span>{application?.experience} years experience</span>
-          </div>
+    <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-gray-600 dark:text-gray-300">
+      <div className="flex items-start gap-2">
+        <BriefcaseBusiness size={16} className="mt-0.5 shrink-0" />
+        <span>{application?.experience} years experience</span>
+      </div>
+      <div className="flex items-start gap-2">
+        <School size={16} className="mt-0.5 shrink-0" />
+        <span>{application?.education}</span>
+      </div>
+      <div className="flex items-start gap-2">
+        <Boxes size={16} className="mt-0.5 shrink-0" />
+        <span className="break-words min-w-0">{application?.skills}</span>
+      </div>
+    </CardContent>
 
-          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-            <School size={16} />
-            <span>{application?.education}</span>
-          </div>
+    <CardFooter className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t pt-4">
+      <span className="text-xs text-gray-500">
+        {new Date(application?.created_at).toLocaleString()}
+      </span>
 
-          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-            <Boxes size={16} />
-            <span>{application?.skills}</span>
-          </div>
-        </div>
-      </CardContent>
-
-      {/* Footer */}
-      <CardFooter className="flex flex-col items-start gap-3 border-t pt-4">
-        <span className="text-xs text-gray-500">
-          {new Date(application?.created_at).toLocaleString()}
+      {isCandidate ? (
+        <span className="capitalize font-semibold text-sm">
+          Status:{" "}
+          <span className="text-blue-500">{application?.status?.toLowerCase()}</span>
         </span>
-
-        {isCandidate ? (
-          <span className="capitalize font-semibold text-sm">
-            Status: <span className="text-blue-500">{application.status}</span>
-          </span>
-        ) : (
-          <Select
-            onValueChange={handleStatusChange}
-            defaultValue={application.status}
-          >
-            <SelectTrigger className="w-52">
-              <SelectValue placeholder="Application Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="APPLIED">Applied</SelectItem>
-              <SelectItem value="INTERVIEWING">Interviewing</SelectItem>
-              <SelectItem value="HIRED">Hired</SelectItem>
-              <SelectItem value="REJECTED">Rejected</SelectItem>
-            </SelectContent>
-          </Select>
-        )}
-      </CardFooter>
-    </Card>
-  );
+      ) : (
+        <Select onValueChange={handleStatusChange} defaultValue={application?.status}>
+          <SelectTrigger className="w-full sm:w-52">
+            <SelectValue placeholder="Application Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="APPLIED">Applied</SelectItem>
+            <SelectItem value="INTERVIEWING">Interviewing</SelectItem>
+            <SelectItem value="HIRED">Hired</SelectItem>
+            <SelectItem value="REJECTED">Rejected</SelectItem>
+          </SelectContent>
+        </Select>
+      )}
+    </CardFooter>
+  </Card>
+);
 }

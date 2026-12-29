@@ -34,7 +34,11 @@ const Header = () => {
     <>
      <nav className="py-4 px-6 md:px-10 lg:px-16 flex justify-between items-center">
         <Link to="/">
-          <img src="/logo.svg" className="h-20" alt="Hirrd Logo" />
+           <img
+              src="/logo.svg"
+              className="h-10 sm:h-16 lg:h-24 invert dark:invert-0"
+              alt="getHired"
+            />
         </Link>
         
 

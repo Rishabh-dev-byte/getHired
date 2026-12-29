@@ -16,23 +16,30 @@ const CreatedApplications = () => {
     user_id: user.id,
   });
 
-  useEffect(() => {
+    useEffect(() => {
     fnApplications();
   }, []);
 
-   return (
-    <div className="flex flex-col gap-2">
-      {applications?.map((application) => {
-        return (
+  if (loadingApplications) {
+    return <BarLoader className="mb-4" width="100%" color="#36d7b7" />;
+  }
+
+  return (
+    <div className="w-full max-w-4xl mx-auto px-4 flex flex-col gap-4">
+      {applications?.length ? (
+        applications.map((application) => (
           <Applicationcard
             key={application.id}
             application={application}
-            isCandidate={true}
+            isCandidate
           />
-        );
-      })}
+        ))
+      ) : (
+        <p className="text-center text-gray-500 py-12">No applications yet.</p>
+      )}
     </div>
   );
 };
+
 
 export default CreatedApplications

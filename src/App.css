@@ -1,29 +1,35 @@
 .grid-background {
+  --line-x: rgba(0, 42, 255, 0.1);
+  --line-y: rgba(0, 0, 0, 0.06);
+
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    linear-gradient(to right, rgba(0, 42, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
+  inset: 0;
   z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line-x) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-y) 1px, transparent 1px);
+  background-size: 25px 25px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 90%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 90%);
 }
 
-.grid-background::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, transparent, rgba(0, 0, 0, 0.9));
+.dark .grid-background {
+  --line-x: rgba(0, 42, 255, 0.18);
+  --line-y: rgba(255, 255, 255, 0.08);
+}
+
+.wmde-markdown ul,
+.wmde-markdown ol {
+  padding-left: 25px;
+  color: inherit;
 }
 
 .wmde-markdown ul {
   list-style-type: disc;
-  padding-left: 25px;
-  color: white;
+}
+
+.wmde-markdown ol {
+  list-style-type: decimal;
 }

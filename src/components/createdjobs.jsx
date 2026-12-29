@@ -15,34 +15,34 @@ const CreatedJobs = () => {
   } = useFetch(getMyJobs);
 
   useEffect(() => {
-    if (isLoaded && user) { // ✅ wait until user is loaded
+    if (isLoaded && user) {
       fnCreatedJobs({ recruiter_id: user.id });
     }
   }, [isLoaded, user]);
 
-  if (!isLoaded) return <div>Loading user...</div>; // optional loader
+   if (!isLoaded || (loadingCreatedJobs && !createdJobs)) {
+    return <BarLoader className="mt-4" width="100%" color="#36d7b7" />;
+  }
 
   return (
-    <div>
-      {loadingCreatedJobs ? (
-        <BarLoader className="mt-4" width="100%" color="#36d7b7" />
-      ) : (
-        <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {createdJobs?.length ? (
-            createdJobs.map((job) => (
-              <JobCard
-                key={job.id}
-                job={job}
-                onJobAction={() => fnCreatedJobs({ recruiter_id: user.id })}
-                isMyJob={true}
-              />
-            ))
-          ) : (
-            <div>No Jobs Found 😢</div>
-          )}
+    <div className="w-full max-w-6xl mx-auto px-4 py-6">
+      {createdJobs?.length ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {createdJobs.map((job) => (
+            <JobCard
+              key={job.id}
+              job={job}
+              onJobAction={() => fnCreatedJobs({ recruiter_id: user.id })}
+              isMyJob
+            />
+          ))}
         </div>
+      ) : (
+        <p className="text-center text-gray-500 py-12">No Jobs Found 😢</p>
       )}
     </div>
   );
 };
- export default CreatedJobs;
+
+export default CreatedJobs;
+
